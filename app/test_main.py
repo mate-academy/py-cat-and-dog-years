@@ -42,6 +42,7 @@ def test_should_return_zero_when_age_is_negative(
         ("15", 15),
         (15, None),
         ([24], 24),
+        (28.5, 28),
     ],
 )
 def test_should_raise_type_error_when_age_is_not_int(
