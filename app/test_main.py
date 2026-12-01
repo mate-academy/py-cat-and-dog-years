@@ -26,3 +26,21 @@ def test_get_human_age(
         expected: list[int]
 ) -> None:
     assert get_human_age(cat_age, dog_age) == expected
+
+
+@pytest.mark.parametrize(
+    "cat_age, dog_age",
+    [
+        (None, None),
+        (10, None),
+        (None, 2.5),
+        ("10", None),
+        (None, "abc"),
+    ]
+)
+def test_get_human_age_with_invalid_type(
+        cat_age: object,
+        dog_age: object,
+) -> None:
+    with pytest.raises(TypeError):
+        get_human_age(cat_age, dog_age)
