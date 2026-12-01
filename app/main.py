@@ -19,5 +19,3 @@ def input_check(age: int) -> None:
         raise TypeError("Input must be an integer")
     if age < 0:
         raise ValueError("Input must be a valid age")
-    if age > 150:
-        raise ValueError("Input must be a reasonable age")
