@@ -40,6 +40,29 @@ def test_cat_and_dog_ages_are_independent_and_discard_remainder(
     assert get_human_age(cat_age, dog_age) == expected
 
 
+@pytest.mark.parametrize(
+    "cat_age, dog_age, expected",
+    [
+        # Cat threshold at 28: 27 → 2, 28 → 3
+        (27, 0, [2, 0]),
+        (28, 0, [3, 0]),
+        # Cat threshold at 32: 31 → 3, 32 → 4
+        (31, 0, [3, 0]),
+        (32, 0, [4, 0]),
+        # Dog threshold at 29: 28 → 2, 29 → 3
+        (0, 28, [0, 2]),
+        (0, 29, [0, 3]),
+        # Dog threshold at 34: 33 → 3, 34 → 4
+        (0, 33, [0, 3]),
+        (0, 34, [0, 4]),
+    ],
+)
+def test_thresholds_change_conversion_at_exact_age(
+    cat_age: int, dog_age: int, expected: list[int]
+) -> None:
+    assert get_human_age(cat_age, dog_age) == expected
+
+
 def test_result_is_a_list_of_two_ints() -> None:
     result = get_human_age(28, 28)
     assert isinstance(result, list)
@@ -78,4 +101,4 @@ def test_incorrect_input_type_raises_type_error(
     cat_age: object, dog_age: object, expected_exception: type[Exception]
 ) -> None:
     with pytest.raises(expected_exception):
-        get_human_age(cat_age, dog_age)
+        get_human_age(cat_age, dog_age)  # type: ignore[arg-type]
