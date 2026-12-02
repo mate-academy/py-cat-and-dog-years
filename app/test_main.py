@@ -30,3 +30,13 @@ def test_should_convert_pet_years_to_human_years(cat_age: int,
                                                  dog_age: int,
                                                  expected: list) -> None:
     assert get_human_age(cat_age, dog_age) == expected
+
+
+def test_should_raise_type_error_when_cat_age_passed_a_string() -> None:
+    with pytest.raises(TypeError):
+        get_human_age("10", 10)
+
+
+def test_should_raise_type_error_when_dog_age_passed_a_string() -> None:
+    with pytest.raises(TypeError):
+        get_human_age(10, "10")
