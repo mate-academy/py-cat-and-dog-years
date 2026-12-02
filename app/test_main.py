@@ -22,6 +22,8 @@ import pytest
         (38, 38, [5, 4]),
         (36, 39, [5, 5]),
         (100, 100, [21, 17]),
+        (1000000, 1000000, [249996, 199997]),
+        (-5, -5, [0, 0]),
     ],
 )
 def test_should_convert_pet_years_to_human_years(cat_age: int,
