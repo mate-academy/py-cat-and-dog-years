@@ -1,31 +1,45 @@
+import pytest
+
 from app.main import get_human_age
 
 
-def test_should_return_zeros_when_ages_are_zero() -> None:
-    assert get_human_age(0, 0) == [0, 0]
+@pytest.mark.parametrize(
+    "cat_age,dog_age,expected",
+    [
+        (0, 0, [0, 0]),
+        (-1, -5, [0, 0]),
+        (14, 14, [0, 0]),
+        (15, 15, [1, 1]),
+        (23, 23, [1, 1]),
+        (24, 24, [2, 2]),
+        (27, 27, [2, 2]),
+        (28, 28, [3, 2]),
+        (28, 29, [3, 3]),
+        (100, 100, [21, 17]),
+    ],
+)
+def test_should_convert_cat_and_dog_ages_correctly(
+    cat_age: int,
+    dog_age: int,
+    expected: list[int],
+) -> None:
+    assert get_human_age(cat_age, dog_age) == expected
 
 
-def test_should_return_zeros_when_ages_less_than_fifteen() -> None:
-    assert get_human_age(14, 14) == [0, 0]
-
-
-def test_should_return_one_when_ages_are_fifteen() -> None:
-    assert get_human_age(15, 15) == [1, 1]
-
-
-def test_should_return_one_before_twenty_four() -> None:
-    assert get_human_age(23, 23) == [1, 1]
-
-
-def test_should_return_two_when_ages_are_twenty_four() -> None:
-    assert get_human_age(24, 24) == [2, 2]
-
-
-def test_should_return_two_when_ages_before_next_steps() -> None:
-    assert get_human_age(27, 27) == [2, 2]
-    assert get_human_age(28, 28) == [3, 2]
-
-
-def test_should_convert_ages_greater_than_twenty_four() -> None:
-    assert get_human_age(28, 29) == [3, 3]
-    assert get_human_age(100, 100) == [21, 17]
+@pytest.mark.parametrize(
+    "invalid_cat_age,invalid_dog_age",
+    [
+        ("15", 10),
+        (10, "20"),
+        (None, 5),
+        (5, None),
+        (12.5, 10),
+        (True, 10),
+    ],
+)
+def test_should_raise_type_error_for_invalid_types(
+    invalid_cat_age: object,
+    invalid_dog_age: object,
+) -> None:
+    with pytest.raises(TypeError):
+        get_human_age(invalid_cat_age, invalid_dog_age)
