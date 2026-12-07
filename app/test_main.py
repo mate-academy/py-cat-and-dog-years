@@ -27,7 +27,6 @@ def test_examples_from_task(
 @pytest.mark.parametrize(
     "cat_age, expected",
     [
-        (0, 0),
         (14, 0),
         (15, 1),
         (23, 1),
@@ -71,3 +70,38 @@ def test_should_return_list_with_two_elements() -> None:
 def test_cat_and_dog_ages_should_not_affect_each_other() -> None:
     assert main.get_human_age(28, 0) == [3, 0]
     assert main.get_human_age(0, 29) == [0, 3]
+
+
+@pytest.mark.parametrize(
+    "cat_age, dog_age",
+    [
+        (-1, -1),
+        (-15, -15),
+        (-100, 0),
+        (0, -100),
+    ],
+)
+def test_negative_ages_should_give_zero_human_years(
+    cat_age: int,
+    dog_age: int,
+) -> None:
+    assert main.get_human_age(cat_age, dog_age) == [0, 0]
+
+
+@pytest.mark.parametrize(
+    "cat_age, dog_age",
+    [
+        ("15", 15),
+        (15, "15"),
+        (None, 15),
+        (15, None),
+        ([15], 15),
+        (15, [15]),
+    ],
+)
+def test_incorrect_types_should_raise_type_error(
+    cat_age: object,
+    dog_age: object,
+) -> None:
+    with pytest.raises(TypeError):
+        main.get_human_age(cat_age, dog_age)
