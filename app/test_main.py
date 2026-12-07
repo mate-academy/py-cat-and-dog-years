@@ -17,6 +17,9 @@ def test_invalid_types(cat_age: str | int | None,
 @pytest.mark.parametrize(
     "cat_age, dog_age, expected",
     [
+        (0, 0, [0, 0]),
+        (-1, 0, [0, 0]),
+        (0, -1, [0, 0]),
         (14, 14, [0, 0]),
         (15, 15, [1, 1]),
         (23, 23, [1, 1]),
