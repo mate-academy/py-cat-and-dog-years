@@ -27,6 +27,7 @@ def test_invalid_types(cat_age: str | int | None,
         (27, 27, [2, 2]),
         (28, 28, [3, 2]),
         (29, 29, [3, 3]),
+        (100, 100, [21, 17]),
     ],
 )
 def test_specific_years(cat_age: int,
