@@ -1,4 +1,4 @@
-def get_human_age(cat_age: int, dog_age: int) -> list[int]:
+def get_human_age(cat_age: int, dog_age: int) -> list:
     """
     Convert cat and dog ages to human years.
     
