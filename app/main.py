@@ -1,3 +1,11 @@
+def _to_human(age: int, step: int) -> int:
+    if age < 15:
+        return 0
+    if age < 24:
+        return 1
+    return (age - 24) // step + 2
+
+
 def get_human_age(cat_age: int, dog_age: int) -> list:
     """
     Convert cat and dog ages to human years.
@@ -20,18 +28,7 @@ def get_human_age(cat_age: int, dog_age: int) -> list:
     if cat_age < 0 or dog_age < 0:
         raise ValueError
 
-    if cat_age < 15:
-        cat_to_human_age = 0
-    elif cat_age < 24:
-        cat_to_human_age = 1
-    else:
-        cat_to_human_age = (cat_age - 24) // 4 + 2
-
-    if dog_age < 15:
-        dog_to_human_age = 0
-    elif dog_age < 24:
-        dog_to_human_age = 1
-    else:
-        dog_to_human_age = (dog_age - 24) // 5 + 2
+    cat_to_human_age = _to_human(cat_age, 4)
+    dog_to_human_age = _to_human(dog_age, 5)
 
     return [cat_to_human_age, dog_to_human_age]

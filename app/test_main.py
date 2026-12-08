@@ -15,6 +15,7 @@ from app.main import get_human_age
         (28, 28, [3, 2]),
         (28, 29, [3, 3]),
         (100, 100, [21, 17]),
+        (1000, 1000, [246, 197])
     ],
 )
 def test_get_human_age(
