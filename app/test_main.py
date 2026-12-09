@@ -37,7 +37,7 @@ def test_get_human_age(
         (-1, -1),
     ],
 )
-def test_get_dog_age(cat_age, dog_age) -> None:
+def test_get_dog_age(cat_age: int, dog_age: int) -> None:
     with pytest.raises(ValueError):
         get_human_age(cat_age, dog_age)
 
@@ -58,7 +58,10 @@ def test_get_human_age_rejects_invalid_types(
 
 @pytest.mark.parametrize(
     "cat_age, dog_age",
-    [(-1, 0), (0, -1), (-1, -1)],
+    [
+        (-1, 0),
+        (0, -1)
+    ],
 )
 def test_get_human_age_rejects_negative_ages(
     cat_age: int, dog_age: int
