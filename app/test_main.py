@@ -15,6 +15,8 @@ from app.main import get_human_age
         (28, 28, [3, 2]),
         (100, 100, [21, 17]),
         (0, 0, [0, 0]),
+        (0, 28, [0, 2]),
+        (0, 29, [0, 3])
     ],
 )
 def test_animal_age_in_human_age(
