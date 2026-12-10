@@ -42,13 +42,13 @@ def test_negative_animal_age(negative_cat_age: int, negative_dog_age: int) ->  N
 
 
 @pytest.mark.parametrize(
-    "float_cat_age, float_dog_age",
+    "float_cat, float_dog",
     [
         (0.5, 0.5),
         (15.75, 45.56),
         (67.67, 69.69),
     ],
 )
-def test_float_animal_age(float_cat_age: float, float_dog_age: float) -> None:
+def test_float_animal_age(float_cat: float, float_dog: float) -> None:
     with pytest.raises(TypeError):
-        get_human_age(float_cat_age, float_dog_age)
+        get_human_age(float_cat, float_dog)

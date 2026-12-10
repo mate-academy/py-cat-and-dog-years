@@ -1,9 +1,9 @@
 def get_human_age(cat_age: int, dog_age: int) -> list:
     if type(cat_age) is not int or type(dog_age) is not int:
-        raise TypeError("Вік має бути цілим числом.")
+        raise TypeError
 
     if cat_age < 0 or dog_age < 0:
-        raise ValueError("Вік не може бути від’ємним.")
+        raise ValueError
 
     cat_human_age = 0 if cat_age < 15 else (
         1 if cat_age < 24 else 2 + (cat_age - 24) // 4
