@@ -25,3 +25,30 @@ def test_animal_age_in_human_age(
         expected: list[int],
 ) -> None:
     assert get_human_age(cat_age, dog_age) == expected
+
+
+@pytest.mark.parametrize(
+    "negative_cat_age, negative_dog_age",
+    [
+        (-1, -1),
+        (-24, -24),
+        (-28, -29),
+        (-17, -35),
+    ],
+)
+def test_negative_animal_age(negative_cat_age: int, negative_dog_age: int) ->  None:
+    with pytest.raises(ValueError):
+        get_human_age(negative_cat_age, negative_dog_age)
+
+
+@pytest.mark.parametrize(
+    "float_cat_age, float_dog_age",
+    [
+        (0.5, 0.5),
+        (15.75, 45.56),
+        (67.67, 69.69),
+    ],
+)
+def test_float_animal_age(float_cat_age: float, float_dog_age: float) -> None:
+    with pytest.raises(TypeError):
+        get_human_age(float_cat_age, float_dog_age)
