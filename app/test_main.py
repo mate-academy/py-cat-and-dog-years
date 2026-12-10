@@ -1,28 +1,36 @@
+import pytest
+
 from app.main import get_human_age
 
-def cat_to_human(age: int) -> int:
-    if age < 15:
-        return 0
-    if age < 24:
-        return 1
 
-    return 2 + (age - 24) // 4
+@pytest.mark.parametrize(
+    ("cat_age", "dog_age", "expected"),
+    [
+        (0, 0, [0, 0]),
+        (14, 14, [0, 0]),
+        (15, 15, [1, 1]),
+        (23, 23, [1, 1]),
+        (24, 24, [2, 2]),
+        (27, 27, [2, 2]),
+        (28, 28, [3, 2]),
+        (24, 28, [2, 2]),
+        (24, 29, [2, 3]),
+        (100, 100, [21, 17]),
+    ],
+)
+def test_get_human_age(
+    cat_age: int,
+    dog_age: int,
+    expected: list[int],
+) -> None:
+    assert get_human_age(cat_age, dog_age) == expected
 
 
-def dog_to_human(age: int) -> int:
-    if age < 15:
-        return 0
-    if age < 24:
-        return 1
-
-    return 2 + (age - 24) // 5
+def test_negative_age() -> None:
+    with pytest.raises(ValueError):
+        get_human_age(-1, 10)
 
 
-def get_human_age(cat_age: int, dog_age: int) -> list[int]:
-    if not isinstance(cat_age, int) or not isinstance(dog_age, int):
-        raise TypeError
-
-    if cat_age < 0 or dog_age < 0:
-        raise ValueError
-
-    return [cat_to_human(cat_age), dog_to_human(dog_age)]
+def test_wrong_type() -> None:
+    with pytest.raises(TypeError):
+        get_human_age("10", 10)
