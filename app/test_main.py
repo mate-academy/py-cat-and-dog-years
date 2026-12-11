@@ -36,7 +36,10 @@ def test_animal_age_in_human_age(
         (-17, -35),
     ],
 )
-def test_negative_animal_age(negative_cat_age: int, negative_dog_age: int) ->  None:
+def test_negative_animal_age(
+        negative_cat_age: int,
+        negative_dog_age: int,
+) -> None:
     with pytest.raises(ValueError):
         get_human_age(negative_cat_age, negative_dog_age)
 
