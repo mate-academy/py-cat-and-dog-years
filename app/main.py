@@ -1,5 +1,8 @@
 def get_human_age(cat_age: int, dog_age: int) -> list:
 
+    if not type(cat_age) is int or not type(dog_age) is int:
+        raise TypeError
+
     if cat_age < 0 or dog_age < 0:
         raise ValueError
 
