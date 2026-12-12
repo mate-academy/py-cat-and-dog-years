@@ -1,15 +1,18 @@
+def _to_human(age: int, step: int) -> int:
+    if not isinstance(age, int) or isinstance(age, bool):
+        raise TypeError("Age must be an integer")
+    if age < 15:
+        return 0
+    if age < 24:
+        return 1
+    return 2 + (age - 24) // step
+
+
 def get_human_age(cat_age: int, dog_age: int) -> list:
-    if type(cat_age) is not int or type(dog_age) is not int:
-        raise TypeError
-
     if cat_age < 0 or dog_age < 0:
-        raise ValueError
+        raise ValueError("Age cannot be negative")
 
-    cat_human_age = 0 if cat_age < 15 else (
-        1 if cat_age < 24 else 2 + (cat_age - 24) // 4
-    )
-
-    dog_human_age = 0 if dog_age < 15 else (
-        1 if dog_age < 24 else 2 + (dog_age - 24) // 5
-    )
-    return [cat_human_age, dog_human_age]
+    return [
+        _to_human(cat_age, 4),
+        _to_human(dog_age, 5),
+    ]
