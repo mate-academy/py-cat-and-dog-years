@@ -1,33 +1,19 @@
-def get_human_age(
-    cat_age: int,
-    dog_age: int
-) -> list:
-    result = [0, 0]
+def get_human_age(cat_age: int, dog_age: int) -> list[int]:
+    if (
+        type(cat_age) is not int
+        or type(dog_age) is not int
+    ):
+        raise TypeError("Cat age and dog age should be of type int")
 
-    for amount in [
-        15,
-        9,
-        [4, 5]
-    ]:
-        if isinstance(amount, list):
-            cat_age_downvote, dog_age_downvote = amount
-            can_downvote_cat = divmod(cat_age, cat_age_downvote)[0]
-            can_downvote_dog = divmod(dog_age, dog_age_downvote)[0]
+    return [
+        convert_to_human(cat_age, 4),
+        convert_to_human(dog_age, 5),
+    ]
 
-            result[0] += can_downvote_cat
-            result[1] += can_downvote_dog
 
-            return result
-
-        can_downvote = divmod(cat_age, amount)[0]
-
-        if can_downvote > 1:
-            can_downvote = 1
-
-        result[0] += can_downvote
-        result[1] += can_downvote
-        cat_age -= amount
-        dog_age -= amount
-
-        if cat_age <= 3 or result == [0, 0]:
-            return result
+def convert_to_human(animal_age: int, next_year_step: int) -> int:
+    if animal_age < 15:
+        return 0
+    if animal_age < 24:
+        return 1
+    return 2 + (animal_age - 24) // next_year_step
