@@ -20,6 +20,7 @@ from app.main import get_human_age
         (-3, 15, [0, 1]),
         (-12, -42, [0, 0]),
         (1000, 1000, [246, 197]),
+        (14, 15, [0, 1]),
     ],
 )
 def test_get_human_age_converter(
