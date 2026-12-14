@@ -13,10 +13,11 @@ from app.main import get_human_age
         (15, 15, [1, 1]),
         (23, 23, [1, 1]),
         (24, 24, [2, 2]),
+        (27, 27, [2, 2]),
         (28, 28, [3, 2]),
         (29, 29, [3, 3]),
-        (100, 100, [21, 17])
-
+        (100, 100, [21, 17]),
+        (-1, 15, [0, 1])
     ],
     ids=[
         "zero_age",
@@ -24,9 +25,11 @@ from app.main import get_human_age
         "1st_human_year",
         "age_before_24",
         "2nd_human_year",
+        "age_before_28",
         "different_cat_and_dog_calculation",
         "3rd_dog_human_year",
-        "large_age"
+        "large_age",
+        "negative_age"
     ]
 )
 def test_should_return_correct_age_for_cat_and_dog(
