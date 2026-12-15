@@ -24,7 +24,7 @@ def get_human_age(cat_age: int, dog_age: int) -> list:
     age_man_dog = 2
     if not isinstance(cat_age, int) or not isinstance(dog_age, int):
         raise TypeError
-    if 0 <= cat_age < 15:
+    if cat_age < 15:
         new_list.append(0)
     elif 15 <= cat_age < 24:
         new_list.append(1)
@@ -32,7 +32,7 @@ def get_human_age(cat_age: int, dog_age: int) -> list:
         extra_years_cat = (cat_age - base_age) // 4
         age_man_cat += extra_years_cat
         new_list.append(age_man_cat)
-    if 0 <= dog_age < 15:
+    if dog_age < 15:
         new_list.append(0)
     elif 15 <= dog_age < 24:
         new_list.append(1)

@@ -5,7 +5,7 @@ import pytest
 @pytest.mark.parametrize(
     "cat_age, dog_age, result",
     [
-        pytest.param(-1, -1, [],
+        pytest.param(-1, -1, [0, 0],
                      id="test should check, "
                      "if the input data has a value below zero"),
         pytest.param(0, 0, [0, 0],
@@ -37,13 +37,20 @@ import pytest
                      "for large input values of cat and dog"),
     ]
 )
-def test_main(cat_age: int, dog_age: int, result: list) -> None:
+def test_main_equal(cat_age: int, dog_age: int, result: list) -> None:
     assert get_human_age(cat_age, dog_age) == result
 
 
-def test_should_check_whether_the_length_of_the_output_list_is_correct(
-) -> None:
-    assert len(get_human_age(14, 14)) == 2
+@pytest.mark.parametrize(
+    "cat_age, dog_age, expected_len",
+    [
+        pytest.param(10, 12, 2, id="test should check, "
+                     "velue output has two arguments"),
+
+    ]
+)
+def test_value_output(cat_age: int, dog_age: int, expected_len: int) -> None:
+    assert len(get_human_age(cat_age, dog_age)) == expected_len
 
 
 @pytest.mark.parametrize(
