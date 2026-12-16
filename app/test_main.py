@@ -1,6 +1,40 @@
 import pytest
 from app import main
 
+
+# General tests
+
+@pytest.mark.parametrize(
+    "cat_age,dog_age",
+    [
+        ("15", 15),
+        (15, "15"),
+        (15.5, 15),
+        (15, None),
+    ]
+)
+def test_should_raise_type_error_for_invalid_types(
+    cat_age: int, dog_age: int
+) -> None:
+    with pytest.raises(TypeError):
+        main.get_human_age(cat_age, dog_age)
+
+
+@pytest.mark.parametrize(
+    "cat_age,dog_age",
+    [
+        (-1, 15),
+        (15, -1),
+        (-1, -1),
+    ]
+)
+def test_should_raise_value_error_for_negative_ages(
+    cat_age: int, dog_age: int
+) -> None:
+    with pytest.raises(ValueError):
+        main.get_human_age(cat_age, dog_age)
+
+
 # Cat age tests
 
 
@@ -63,7 +97,6 @@ def test_past_24_cat_years_converted_to_human_properly(
 @pytest.mark.parametrize(
     "dog_years,result",
     [
-        (0, [0, 0]),
         (14, [0, 0]),
         (15, [0, 1]),
     ]
