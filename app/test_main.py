@@ -6,8 +6,8 @@ from app.main import get_human_age
 @pytest.mark.parametrize(
     "cat_age ,dog_age, expected",
     [
-        (0,0, [0,0]),
-        (14,14,[0, 0]),
+        (0, 0, [0, 0]),
+        (14, 14, [0, 0]),
         (15, 15, [1, 1]),
         (23, 23, [1, 1]),
         (24, 24, [2, 2]),
@@ -16,7 +16,9 @@ from app.main import get_human_age
         (28, 29, [3, 3]),
         (28, 10, [3, 0]),
         (10, 29, [0, 3]),
-        (100, 100, [21, 17])
+        (100, 100, [21, 17]),
+        (31, 33, [3, 3]),
+        (32, 34, [4, 4])
     ]
 )
 def test_get_human_age_valid_cases(
@@ -25,6 +27,7 @@ def test_get_human_age_valid_cases(
         expected: list[int]
 ) -> None:
     assert get_human_age(cat_age, dog_age) == expected
+
 
 @pytest.mark.parametrize(
     "cat_age, dog_age, error",
