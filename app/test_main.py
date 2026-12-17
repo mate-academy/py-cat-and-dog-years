@@ -1,3 +1,5 @@
 from app.main import get_human_age
 
-# write your code here
+
+def test_calculates_years_correctly() -> None:
+    assert get_human_age(28, 10) == [3, 0]
