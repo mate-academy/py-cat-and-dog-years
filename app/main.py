@@ -16,4 +16,22 @@ def get_human_age(cat_age: int, dog_age: int) -> list:
     """
     # TODO: Implement this function
     # Write your tests first, then implement the logic
-    return [0, 0]
+    result = [0, 0]
+
+    for i in range(cat_age + 1):
+        if i == 15:
+            result[0] += 1
+        if i == 24:
+            result[0] += 1
+        if i > 24 and (i - 24) % 4 == 0:
+            result[0] += 1
+
+    for i in range(dog_age + 1):
+        if i == 15:
+            result[1] += 1
+        if i == 24:
+            result[1] += 1
+        if i > 24 and (i - 24) % 5 == 0:
+            result[1] += 1
+
+    return result
