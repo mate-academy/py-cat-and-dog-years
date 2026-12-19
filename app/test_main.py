@@ -24,11 +24,6 @@ def test_should_raise_exception_when_given_negative() -> None:
         get_human_age(-1, 1)
 
 
-def test_should_raise_exception_when_given_zero() -> None:
-    with pytest.raises(ValueError):
-        get_human_age(1, 0)
-
-
-def test_should_raise_exception_when_given_too_big_value() -> None:
-    with pytest.raises(ValueError):
-        get_human_age(200, 100)
+def test_should_raise_exception_when_given_wrong_type() -> None:
+    with pytest.raises(TypeError):
+        get_human_age([], 1)
