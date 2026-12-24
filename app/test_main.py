@@ -40,6 +40,9 @@ def test_negative_age_returns_zero_human_age() -> None:
         (15, None),
     ],
 )
-def test_incorrect_type_raises_type_error(cat_age: object, dog_age: object) -> None:
+def test_incorrect_type_raises_type_error(
+    cat_age: object,
+    dog_age: object,
+) -> None:
     with pytest.raises(TypeError):
         main.get_human_age(cat_age, dog_age)
