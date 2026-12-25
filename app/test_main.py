@@ -12,6 +12,7 @@ from app.main import get_human_age
         pytest.param(15, 15, [1, 1], id="first 15 years give 1"),
         pytest.param(23, 23, [1, 1], id="23 years are not enough for 2"),
         pytest.param(24, 24, [2, 2], id="next 9 years give 1 more"),
+        pytest.param(27, 27, [2, 2], id="27 years are not enough for 3"),
         pytest.param(27, 28, [2, 2], id="remainder should be discarded"),
         pytest.param(28, 29, [3, 3], id="4 cat and 5 dog years give 1 more"),
         pytest.param(28, 28, [3, 2], id="cat and dog rules are different"),
