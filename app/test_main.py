@@ -29,14 +29,13 @@ from app.main import get_human_age
         (15, -1, [1, 0]),
     ],
 )
-
-
 def test_get_human_age(
         cat_age: int,
         dog_age: int,
         expected: list
 ) -> None:
     assert get_human_age(cat_age, dog_age) == expected
+
 
 @pytest.mark.parametrize(
     "cat_age, dog_age",
