@@ -1,23 +1,33 @@
-def get_human_age(cat_age: int, dog_age: int) -> list:
-    """
-    Convert cat and dog ages to human years.
-    
-    Rules:
-    Cat: first 15 years = 1 human year, next 9 = +1, then every 4 = +1
-    Dog: first 15 years = 1 human year, next 9 = +1, then every 5 = +1
-    
-    Args:
-        cat_age: Cat's age in cat years
-        dog_age: Dog's age in dog years
-        
-    Returns:
-        List with [cat_human_age, dog_human_age]
-        
-    Examples:
-        get_human_age(0, 0) == [0, 0]
-        get_human_age(15, 15) == [1, 1]
-        get_human_age(24, 24) == [2, 2]
-    """
-    # TODO: Implement this function
-    # Write your tests first, then implement the logic
-    return [0, 0]
+from app.main import get_human_age
+
+
+def test_should_return_zero_for_zero_age() -> None:
+    assert get_human_age(0, 0) == [0, 0]
+
+
+def test_should_return_zero_for_ages_less_than_15() -> None:
+    assert get_human_age(14, 14) == [0, 0]
+
+
+def test_should_return_one_for_15_years() -> None:
+    assert get_human_age(15, 15) == [1, 1]
+
+
+def test_should_return_one_for_23_years() -> None:
+    assert get_human_age(23, 23) == [1, 1]
+
+
+def test_should_return_two_for_24_years() -> None:
+    assert get_human_age(24, 24) == [2, 2]
+
+
+def test_should_return_two_for_27_years() -> None:
+    assert get_human_age(27, 27) == [2, 2]
+
+
+def test_should_return_different_ages_for_cat_and_dog() -> None:
+    assert get_human_age(28, 28) == [3, 2]
+
+
+def test_should_convert_100_years() -> None:
+    assert get_human_age(100, 100) == [21, 17]
