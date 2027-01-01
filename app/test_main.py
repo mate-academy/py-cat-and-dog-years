@@ -1,21 +1,39 @@
+from typing import Any
+
+import pytest
+
 from app.main import get_human_age
 
 
-def test_get_human_age() -> None:
-    assert get_human_age(15, 15) == [1, 1]
+@pytest.mark.parametrize(
+    ("cat_age", "dog_age", "expected"),
+    [
+        pytest.param(15, 15, [1, 1], id="default_check"),
+        pytest.param(0, 0, [0, 0], id="check_zero_age"),
+        pytest.param(14, 14, [0, 0], id="low_limit"),
+        pytest.param(23, 23, [1, 1], id="below_24"),
+        pytest.param(24, 24, [2, 2], id="at_24"),
+        pytest.param(27, 28, [2, 2], id="cat_27_dog_28"),
+        pytest.param(28, 28, [3, 2], id="cat_28_dog_28"),
+        pytest.param(100, 100, [21, 17], id="large_ages"),
+        pytest.param(10_000, 10_000, [2496, 1997], id="very_large_ages"),
+    ],
+)
+def test_get_human_age(
+        cat_age: int,
+        dog_age: int,
+        expected: list[int]
+) -> None:
+    assert get_human_age(cat_age, dog_age) == expected
 
 
-def test_get_human_age_if_ages_0() -> None:
-    assert get_human_age(0, 0) == [0, 0]
-
-
-def test_get_human_age_if_human_age_less_then_1() -> None:
-    assert get_human_age(14, 14) == [0, 0]
-
-
-def test_get_human_age_with_different_ages() -> None:
-    assert get_human_age(28, 23) == [3, 1]
-
-
-def test_get_human_age_with_different_ages_but_same_human_age() -> None:
-    assert get_human_age(27, 28) == [2, 2]
+@pytest.mark.parametrize(
+    ("cat_age", "dog_age"),
+    [
+        pytest.param("15", 15, id="invalid_type"),
+        pytest.param(None, 10, id="none_type"),
+    ],
+)
+def test_get_human_age_invalid_inputs(cat_age: Any, dog_age: Any) -> None:
+    with pytest.raises(TypeError):
+        get_human_age(cat_age, dog_age)
