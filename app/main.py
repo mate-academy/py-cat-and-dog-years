@@ -1,4 +1,12 @@
-def get_human_age(cat_age: int, dog_age: int) -> list:
+def _convert_age(age: int, step: int) -> int:
+    if age < 15:
+        return 0
+    if age < 24:
+        return 1
+    return 2 + (age - 24) // step
+
+
+def get_human_age(cat_age: int, dog_age: int) -> list[int]:
     """
     Convert cat and dog ages to human years.
 
@@ -18,19 +26,11 @@ def get_human_age(cat_age: int, dog_age: int) -> list:
         get_human_age(15, 15) == [1, 1]
         get_human_age(24, 24) == [2, 2]
     """
-    # TODO: Implement this function
-    if cat_age < 15:
-        converted_cat_age = 0
-    elif cat_age < 24:
-        converted_cat_age = 1
-    else:
-        converted_cat_age = 2 + (cat_age - 24) // 4
+    for age in (cat_age, dog_age):
+        if isinstance(age, bool) or not isinstance(age, int):
+            raise TypeError("Ages must be integers")
 
-    if dog_age < 15:
-        converted_dog_age = 0
-    elif dog_age < 24:
-        converted_dog_age = 1
-    else:
-        converted_dog_age = 2 + (dog_age - 24) // 5
-
-    return [converted_cat_age, converted_dog_age]
+    return [
+        _convert_age(cat_age, step=4),
+        _convert_age(dog_age, step=5),
+    ]
